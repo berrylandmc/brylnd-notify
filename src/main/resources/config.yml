@@ -1,0 +1,74 @@
+# ============================================================================
+#  brylnd-notify
+#  Boss bars and action bars for Paper servers.
+# ============================================================================
+#
+#  Quick start
+#    1. Edit boss bars:     configs/bossbars.yml
+#    2. Edit action bars:   configs/actionbars.yml
+#    3. Apply changes:      /notify reload
+#
+#  Other plugins can show their own bars or pause these displays through the
+#  API. See "Developer API" in README.md.
+#
+#  20 ticks = 1 second. A missing option uses its default. A wrong value
+#  prints a warning and uses the default for that option.
+#
+#  config-version detects old config files. Do not change it by hand.
+
+config-version: 1
+
+# ----------------------------------------------------------------------------
+# General
+# ----------------------------------------------------------------------------
+# Print extra messages to the console. Turn this on when a display is missing.
+debug: false
+
+# ----------------------------------------------------------------------------
+# Modules
+# ----------------------------------------------------------------------------
+# Turn each display type on or off.
+modules:
+  bossbars: true
+  actionbars: true
+
+# ----------------------------------------------------------------------------
+# Boss bars
+# ----------------------------------------------------------------------------
+bossbars:
+  # How often to check boss bar conditions. Must be 1 or more.
+  condition-refresh-ticks: 10
+  # How often to refresh text and placeholders in visible boss bars. Must be 1 or more.
+  placeholder-refresh-ticks: 20
+
+# ----------------------------------------------------------------------------
+# Action bars
+# ----------------------------------------------------------------------------
+actionbars:
+  # How often to check action bar conditions. Must be 1 or more.
+  condition-refresh-ticks: 10
+  # How often to refresh text and placeholders in the visible action bar. Must be 1 or more.
+  placeholder-refresh-ticks: 10
+  # Re-send the current action bar after this many ticks. 0 sends only when the text changes.
+  # A resend brings the bar back after another plugin or a system message replaces it.
+  resend-ticks: 40
+
+# ----------------------------------------------------------------------------
+# Text
+# ----------------------------------------------------------------------------
+text:
+  # Allow legacy '&' colors such as &e and &#ffaa00 in texts and messages.
+  # MiniMessage always works, for example <yellow> or <gradient:#ffaa00:#ff5500>.
+  legacy-color-codes: true
+
+# ----------------------------------------------------------------------------
+# Messages
+# ----------------------------------------------------------------------------
+# Messages use MiniMessage. The prefix is added in front of every message.
+messages:
+  prefix: "<gradient:#ffcc00:#ff8800><bold>brylnd-notify</bold></gradient> <dark_gray>»</dark_gray> "
+  # Values: <bossbars>, <actionbars>, <time>
+  reloaded: "<green>Reloaded <white><bossbars></white> boss bar(s) and <white><actionbars></white> action bar(s) in <white><time> ms</white>.</green>"
+  reload-failed: "<red>Reload failed. Check the console for details.</red>"
+  no-permission: "<red>You do not have permission to use this command.</red>"
+  usage: "<gray>Usage: <white>/notify reload</white> or <white>/notify test <bossbar|actionbar|reset> [player]</white></gray>"

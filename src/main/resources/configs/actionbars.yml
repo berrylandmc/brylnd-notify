@@ -1,0 +1,38 @@
+# Action bars
+# ===========
+# The first action bar whose conditions match is shown to a player.
+# Put the most specific action bars first.
+#
+# Basic shape (copy under 'actionbars:'):
+#   my-bar:
+#     conditions: [...]      # Optional. All must match. Without it, everyone matches.
+#     text: "..."            # One fixed text.
+#     texts: [...]           # Rotating texts. Use this instead of 'text'.
+#
+# One text entry:
+#   - duration: 60           # Ticks. 20 ticks = 1 second. -1 stays until a condition hides it.
+#     text: "<yellow>Hello, %player%!</yellow>"
+#     conditions: [...]      # Optional. This text is skipped while it does not match.
+#
+# Conditions use the same format as configs/bossbars.yml. Open that file for all
+# condition types, placeholders, and text formatting.
+#
+# Re-sending:
+#   Another plugin or a system message can replace the action bar for a moment.
+#   actionbars.resend-ticks in config.yml sets when this bar comes back.
+#   0 sends only when the text changes.
+#
+# Example: VIPs see a rotating action bar. Copy this under 'actionbars:'.
+# vip:
+#   conditions:
+#     - type: permission
+#       value: "group.vip"
+#   texts:
+#     - duration: 60
+#       text: "<gold><bold>VIP</bold></gold> <gray>|</gray> <yellow>%player%</yellow>"
+#     - duration: 60
+#       text: "<gray>Ping: <white>%ping% ms</white> <dark_gray>|</dark_gray> Online: <white>%online%</white>"
+
+actionbars:
+  player-status:
+    text: "<gray>Health: <red>%health%</red><dark_gray>/</dark_gray><red>%max_health%</red> <dark_gray>|</dark_gray> Food: <gold>%food%</gold> <dark_gray>|</dark_gray> Ping: <white>%ping% ms</white></gray>"

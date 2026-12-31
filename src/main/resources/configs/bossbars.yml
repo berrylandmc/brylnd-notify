@@ -1,0 +1,68 @@
+# Boss bars
+# =========
+# Every boss bar whose conditions match is shown to a player.
+# File order is screen order.
+#
+# Basic shape (copy under 'bossbars:'):
+#   my-bar:
+#     color: YELLOW          # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+#     overlay: PROGRESS      # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+#     progress: 0.0          # 0.0 (empty) to 1.0 (full). Default: 0.0
+#     conditions: [...]      # Optional. All must match. Without it, everyone matches.
+#     text: "..."            # One fixed text.
+#     texts: [...]           # Rotating texts. Use this instead of 'text'.
+#
+# One text entry:
+#   - duration: 100          # Ticks. 20 ticks = 1 second. -1 stays until a condition hides it.
+#     text: "<yellow>Hello, %player%!</yellow>"
+#     conditions: [...]      # Optional. This text is skipped while it does not match.
+#
+# Conditions:
+#   conditions:
+#     - type: permission
+#       value: "group.vip"            # String or list. A list needs every permission.
+#     - type: world
+#       value: [world, world_nether]  # String or list.
+#     - type: gamemode
+#       value: [SURVIVAL, CREATIVE]   # ADVENTURE and SPECTATOR also work.
+#     - type: placeholder
+#       placeholder: "%player_level%"
+#       operator: "greater-or-equal"
+#       value: 30
+#   Optional on every condition: negate (true/false), refresh-interval (ticks).
+#   Operators: equals, not-equals, contains, starts-with, ends-with, greater-than,
+#   greater-or-equal, less-than, less-or-equal.
+#
+# Text:
+#   MiniMessage: https://docs.advntr.dev/minimessage/format
+#   Legacy '&' colors work when text.legacy-color-codes is true in config.yml.
+#   Built-in placeholders: %player%, %displayname%, %world%, %ping%, %health%,
+#   %max_health%, %food%, %level%, %online%, %max_players%, %tps%.
+#   PlaceholderAPI placeholders also work when PlaceholderAPI is installed.
+#   Unknown placeholders stay as they are.
+
+bossbars:
+  welcome:
+    color: YELLOW
+    overlay: PROGRESS
+    progress: 0.0
+    texts:
+      - duration: 100
+        text: "<gradient:#ffcc00:#ff8800><bold>Welcome, %player%!</bold></gradient>"
+      - duration: 200
+        text: "<yellow>Online: <white>%online%</white> <dark_gray>|</dark_gray> Your ping: <white>%ping% ms</white>"
+
+# Example: a VIP bar that needs a permission and a balance of 1000 or more.
+# Copy this under 'bossbars:', then run '/notify reload'.
+# vip:
+#   color: PINK
+#   overlay: PROGRESS
+#   progress: 1.0
+#   conditions:
+#     - type: permission
+#       value: "group.vip"
+#     - type: placeholder
+#       placeholder: "%vault_eco_balance%"
+#       operator: "greater-or-equal"
+#       value: 1000
+#   text: "<pink>VIP</pink> <dark_gray>|</dark_gray> <white>%player%</white> <dark_gray>|</dark_gray> Balance: <white>%vault_eco_balance%</white>"

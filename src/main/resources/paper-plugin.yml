@@ -1,0 +1,11 @@
+name: brylnd-notify
+version: '${version}'
+main: dev.sono.brylndnotify.BrylndNotifyPlugin
+api-version: '26.4'
+description: '${description}'
+authors: [ Sono ]
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
