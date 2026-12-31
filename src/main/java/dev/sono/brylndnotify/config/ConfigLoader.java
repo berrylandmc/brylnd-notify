@@ -93,6 +93,12 @@ public final class ConfigLoader {
         ConfigurationSection text = section(root, "text", "config.yml.text", warnings);
         boolean legacyColorCodes = booleanValue(text, "legacy-color-codes", true, "config.yml.text.legacy-color-codes", warnings);
 
+        ConfigurationSection rp = section(root, "resource-pack", "config.yml.resource-pack", warnings);
+        boolean rpDisable = booleanValue(rp, "disable-generation-on-start", false, "config.yml.resource-pack.disable-generation-on-start", warnings);
+        String rpNamespace = stringValue(rp, "namespace", "nameplates", "config.yml.resource-pack.namespace", warnings);
+        String rpFont = stringValue(rp, "font", "default", "config.yml.resource-pack.font", warnings);
+        String rpColor = stringValue(rp, "transparent-bossbar-color", "YELLOW", "config.yml.resource-pack.transparent-bossbar-color", warnings);
+
         ConfigurationSection messages = section(root, "messages", "config.yml.messages", warnings);
         PluginSettings.Messages defaults = PluginSettings.DEFAULT_MESSAGES;
         PluginSettings.Messages loadedMessages = new PluginSettings.Messages(
@@ -114,7 +120,11 @@ public final class ConfigLoader {
                 actionBarTextTicks,
                 actionBarResendTicks,
                 legacyColorCodes,
-                loadedMessages
+                loadedMessages,
+                rpDisable,
+                rpNamespace,
+                rpFont,
+                rpColor
         );
     }
 
@@ -306,7 +316,17 @@ public final class ConfigLoader {
             return null;
         }
 
-        return new TextEntry(duration, text, conditions);
+        String background = null;
+        Object rawBg = map.get("background");
+        if (rawBg != null) {
+            if (!(rawBg instanceof String bg) || bg.isBlank()) {
+                warnings.add(path + ".background must be a non-empty string. Ignored.");
+            } else {
+                background = bg.trim();
+            }
+        }
+
+        return new TextEntry(duration, text, background, conditions);
     }
 
     /**

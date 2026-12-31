@@ -8,6 +8,8 @@
 #     conditions: [...]      # Optional. All must match. Without it, everyone matches.
 #     text: "..."            # One fixed text.
 #     texts: [...]           # Rotating texts. Use this instead of 'text'.
+#     background: bedrock_1  # Optional. Draws this background behind the text.
+#                            # Needs the generated resource pack.
 #
 # One text entry:
 #   - duration: 60           # Ticks. 20 ticks = 1 second. -1 stays until a condition hides it.

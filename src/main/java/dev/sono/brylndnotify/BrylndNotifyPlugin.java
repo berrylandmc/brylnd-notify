@@ -38,6 +38,8 @@ public final class BrylndNotifyPlugin extends JavaPlugin {
     private PluginSettings settings;
     private LoadedConfig config;
     private TextRenderer textRenderer;
+    private dev.sono.brylndnotify.background.BackgroundManager backgroundManager;
+    private dev.sono.brylndnotify.resourcepack.ResourcePackManager resourcePackManager;
     private BossBarService bossBarService;
     private ActionBarService actionBarService;
     private BukkitTask tickerTask;
@@ -48,6 +50,8 @@ public final class BrylndNotifyPlugin extends JavaPlugin {
         saveDefaultFiles();
 
         this.textRenderer = new TextRenderer(this);
+        this.backgroundManager = new dev.sono.brylndnotify.background.BackgroundManager(this);
+        this.resourcePackManager = new dev.sono.brylndnotify.resourcepack.ResourcePackManager(this, backgroundManager);
         this.bossBarService = new BossBarService(this, textRenderer);
         this.actionBarService = new ActionBarService(this, textRenderer);
 
@@ -108,6 +112,10 @@ public final class BrylndNotifyPlugin extends JavaPlugin {
     private void applyConfig() {
         this.settings = config.settings();
         this.textRenderer.updateSettings(settings);
+        this.backgroundManager.load();
+        if (!settings.resourcePackDisableGenerationOnStart()) {
+            this.resourcePackManager.generate();
+        }
         this.bossBarService.reload(config.bossBars());
         this.actionBarService.reload(config.actionBars());
 
@@ -186,6 +194,14 @@ public final class BrylndNotifyPlugin extends JavaPlugin {
 
     public TextRenderer textRenderer() {
         return textRenderer;
+    }
+
+    public dev.sono.brylndnotify.background.BackgroundManager backgroundManager() {
+        return backgroundManager;
+    }
+
+    public dev.sono.brylndnotify.resourcepack.ResourcePackManager resourcePackManager() {
+        return resourcePackManager;
     }
 
     public long currentTick() {

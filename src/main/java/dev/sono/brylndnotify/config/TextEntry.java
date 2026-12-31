@@ -14,11 +14,17 @@ public final class TextEntry {
 
     private final int duration;
     private final String text;
+    private final String background;
     private final List<Condition> conditions;
 
     public TextEntry(int duration, String text, List<Condition> conditions) {
+        this(duration, text, null, conditions);
+    }
+
+    public TextEntry(int duration, String text, String background, List<Condition> conditions) {
         this.duration = duration;
         this.text = text;
+        this.background = background;
         this.conditions = List.copyOf(conditions);
     }
 
@@ -35,6 +41,10 @@ public final class TextEntry {
 
     public String text() {
         return text;
+    }
+
+    public String background() {
+        return background;
     }
 
     public boolean conditionsMet(Player player, long currentTick, TextRenderer renderer) {

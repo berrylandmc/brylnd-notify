@@ -72,3 +72,22 @@ messages:
   reload-failed: "<red>Reload failed. Check the console for details.</red>"
   no-permission: "<red>You do not have permission to use this command.</red>"
   usage: "<gray>Usage: <white>/notify reload</white> or <white>/notify test <bossbar|actionbar|reset> [player]</white></gray>"
+
+# ----------------------------------------------------------------------------
+# Resource pack
+# ----------------------------------------------------------------------------
+# The plugin writes a resource pack to plugins/brylnd-notify/ResourcePack and
+# plugins/brylnd-notify/resourcepack.zip on every reload. It makes one boss
+# bar color transparent and adds background images for boss bar and action
+# bar text. Host or merge the zip with your own resource pack plugin.
+resource-pack:
+  # Skip pack generation at server start. The pack is still made on reload.
+  disable-generation-on-start: false
+  # Namespace used inside the pack and in MiniMessage font tags, for example
+  # <font:nameplates:default>. Keep "nameplates" to reuse old packs.
+  namespace: "nameplates"
+  # Font file name inside the pack.
+  font: "default"
+  # Boss bar color that becomes transparent in the pack. Use this color for
+  # boss bars that draw a background image.
+  transparent-bossbar-color: YELLOW

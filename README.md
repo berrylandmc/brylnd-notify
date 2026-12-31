@@ -22,8 +22,8 @@ Author: **Sono**
 ## Install
 
 1. Run `./gradlew build`.
-2. Copy `build/libs/brylnd-notify-1.0.2.jar` into your server's `plugins` folder.
-   Do not install `brylnd-notify-api-1.0.2.jar`. It is only for other plugins to compile against.
+2. Copy `build/libs/brylnd-notify-1.0.3.jar` into your server's `plugins` folder.
+   Do not install `brylnd-notify-api-1.0.3.jar`. It is only for other plugins to compile against.
 3. Start the server. The plugin creates:
    - `plugins/brylnd-notify/config.yml`
    - `plugins/brylnd-notify/configs/bossbars.yml`
@@ -128,7 +128,7 @@ Other plugins can control what brylnd-notify shows to a player through `BrylndNo
 
 The API comes in two forms:
 
-- `build/libs/brylnd-notify-api-1.0.2.jar` has only the API classes. Use this to compile
+- `build/libs/brylnd-notify-api-1.0.3.jar` has only the API classes. Use this to compile
   against it.
 - The main plugin jar also contains the API classes. Do not install the API jar as a plugin.
 
@@ -157,7 +157,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.berrylandmc.brylnd-notify:brylnd-notify-api:v1.0.2")
+    compileOnly("com.github.berrylandmc.brylnd-notify:brylnd-notify-api:v1.0.3")
 }
 ```
 
@@ -166,11 +166,11 @@ compile time. At runtime the classes come from the main plugin jar.
 
 Other options:
 
-- Download `brylnd-notify-api-1.0.2.jar` from the
+- Download `brylnd-notify-api-1.0.3.jar` from the
   [latest release](https://github.com/berrylandmc/brylnd-notify/releases) and use
-  `compileOnly(files("libs/brylnd-notify-api-1.0.2.jar"))`.
+  `compileOnly(files("libs/brylnd-notify-api-1.0.3.jar"))`.
 - Use [GitHub Packages](https://github.com/berrylandmc/brylnd-notify/packages) with
-  `compileOnly("dev.sono:brylnd-notify-api:1.0.2")`. GitHub Packages needs a GitHub
+  `compileOnly("dev.sono:brylnd-notify-api:1.0.3")`. GitHub Packages needs a GitHub
   token with `read:packages`, even for public packages:
 
 ```kotlin
@@ -237,8 +237,11 @@ Good to know:
 
 ## Notes
 
-- Only boss bars and action bars are included. Resource packs, custom fonts, and `%np_*%`
-  placeholders are not supported.
+- Only boss bars and action bars are included. `%np_*%` placeholders are not supported.
+- A resource pack is generated on every reload under `plugins/brylnd-notify/ResourcePack` and
+  `plugins/brylnd-notify/resourcepack.zip`. It makes one boss bar color transparent and adds
+  background images for boss bar and action bar text. Host or merge the zip with your pack
+  plugin. Add `background: <name>` to a text entry to draw that background behind its text.
 - Boss bars and action bars use Paper's native APIs instead of packets. Other plugins' action
   bar messages cannot be intercepted without packets, so `actionbars.resend-ticks` controls
   how quickly the custom action bar returns after an external message.
@@ -254,16 +257,16 @@ Good to know:
 
 `build` creates two jars:
 
-- `build/libs/brylnd-notify-1.0.2.jar`: the plugin.
-- `build/libs/brylnd-notify-api-1.0.2.jar`: the API classes for other plugins.
+- `build/libs/brylnd-notify-1.0.3.jar`: the plugin.
+- `build/libs/brylnd-notify-api-1.0.3.jar`: the API classes for other plugins.
 
 `run-paper` starts a local Paper 26.4.1 server under `run/`. Accept the Minecraft EULA in
 `run/eula.txt` if the server asks for it.
 
 ## Release
 
-A push of a tag like `v1.0.2`, or publishing a GitHub release for that tag, runs
-`.github/workflows/release.yml`. The workflow builds both jars, publishes `dev.sono:brylnd-notify:1.0.2` and `dev.sono:brylnd-notify-api:1.0.2` to
+A push of a tag like `v1.0.3`, or publishing a GitHub release for that tag, runs
+`.github/workflows/release.yml`. The workflow builds both jars, publishes `dev.sono:brylnd-notify:1.0.3` and `dev.sono:brylnd-notify-api:1.0.3` to
 GitHub Packages, and creates or updates the GitHub release with both jars attached.
 The version in the tag must match `project_version`.
 The workflow can also be started by hand from the Actions tab.

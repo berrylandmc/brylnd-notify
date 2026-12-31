@@ -6,6 +6,8 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import dev.sono.brylndnotify.BrylndNotifyPlugin;
 import dev.sono.brylndnotify.config.PluginSettings;
 import dev.sono.brylndnotify.placeholder.BuiltInPlaceholders;
+import dev.sono.brylndnotify.background.Background;
+import dev.sono.brylndnotify.background.FontWidths;
 import dev.sono.brylndnotify.placeholder.PlaceholderApiHook;
 import org.bukkit.entity.Player;
 
@@ -37,7 +39,45 @@ public final class TextRenderer {
      * Renders text for one player: built-in placeholders, PlaceholderAPI, legacy colors, MiniMessage.
      */
     public Component render(Player player, String template) {
-        return parse(resolvePlaceholders(player, template));
+        return render(player, template, null);
+    }
+
+    /**
+     * Renders text for one player, optionally wrapping it with a background image
+     * from the resource pack when {@code backgroundId} is not null.
+     */
+    public Component render(Player player, String template, String backgroundId) {
+        String resolved = resolvePlaceholders(player, template);
+        Background background = null;
+        if (backgroundId != null && plugin.backgroundManager() != null) {
+            background = plugin.backgroundManager().backgroundById(backgroundId);
+        }
+        if (background == null) {
+            return parse(resolved);
+        }
+        String plain = stripTags(resolved);
+        int advance = FontWidths.widthOf(plain);
+        float leftMargin = 1f;
+        float rightMargin = 1f;
+        String prefix = background.createImagePrefix(advance, leftMargin, rightMargin);
+        String suffix = background.createImageSuffix(advance, leftMargin, rightMargin);
+        PluginSettings s = plugin.settings();
+        String ns = (s == null) ? "nameplates" : s.resourcePackNamespace();
+        String fn = (s == null) ? "default" : s.resourcePackFont();
+        String font = ns + ":" + fn;
+        String prefixWrapped = "<font:" + font + "><#F0F0F0><shadow:#00000000>" + prefix + "</shadow></#F0F0F0></font>";
+        String suffixWrapped = "<font:" + font + "><#F0F0F0><shadow:#00000000>" + suffix + "</shadow></#F0F0F0></font>";
+        String wrapped = prefixWrapped + resolved + suffixWrapped;
+        return parse(wrapped);
+    }
+
+    private String stripTags(String input) {
+        if (input == null) return "";
+        String noTags = input.replaceAll("<[^>]*>", "");
+        // strip legacy color codes
+        noTags = noTags.replaceAll("&#[0-9a-fA-F]{6}", "");
+        noTags = noTags.replaceAll("&[0-9a-fA-Fk-oK-OR]", "");
+        return noTags;
     }
 
     /**

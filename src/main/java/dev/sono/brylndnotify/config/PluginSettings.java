@@ -14,7 +14,11 @@ public record PluginSettings(
         int actionBarTextRefreshTicks,
         int actionBarResendTicks,
         boolean legacyColorCodes,
-        Messages messages
+        Messages messages,
+        boolean resourcePackDisableGenerationOnStart,
+        String resourcePackNamespace,
+        String resourcePackFont,
+        String resourcePackTransparentBossBarColor
 ) {
 
     public static final int CURRENT_CONFIG_VERSION = 1;

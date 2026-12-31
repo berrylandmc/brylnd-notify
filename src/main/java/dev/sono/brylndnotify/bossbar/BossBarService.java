@@ -320,7 +320,8 @@ public final class BossBarService {
             }
 
             if (render) {
-                bar.name(textRenderer.render(player, definition.texts().get(index).text()));
+                TextEntry currentEntry = definition.texts().get(index);
+                bar.name(textRenderer.render(player, currentEntry.text(), currentEntry.background()));
             }
             if (!visible) {
                 player.showBossBar(bar);

@@ -300,13 +300,15 @@ public final class ActionBarService {
             }
 
             if (activated) {
-                latest = textRenderer.render(player, definition.texts().get(index).text());
+                TextEntry currentEntry = definition.texts().get(index);
+                latest = textRenderer.render(player, currentEntry.text(), currentEntry.background());
                 refreshTicks = plugin.settings().actionBarTextRefreshTicks();
             } else {
                 refreshTicks--;
                 if (refreshTicks <= 0) {
                     refreshTicks = plugin.settings().actionBarTextRefreshTicks();
-                    latest = textRenderer.render(player, definition.texts().get(index).text());
+                    TextEntry currentEntry = definition.texts().get(index);
+                latest = textRenderer.render(player, currentEntry.text(), currentEntry.background());
                 }
             }
 
